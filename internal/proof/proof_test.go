@@ -144,6 +144,14 @@ func TestPhoneNumbers(t *testing.T) {
 		{"+0 123456789", India},      // no country code starts 0
 		{"+12345", India},            // too short
 		{"917-123-4567", Philippines},
+		// Review: a trunk 0 kept after the country code, or an Indian number a digit short,
+		// made a wa.me link to a number that does not exist.
+		{"+63 (0) 917 123 4567", Philippines},
+		{"+630917 123 4567", India},
+		{"+91 098765 43210", India},
+		{"0091 0 98765 43210", Philippines},
+		{"+91 98765 4321", India},
+		{"+91 98765 432100", Philippines},
 	}
 	for _, b := range bad {
 		if got, err := NormalisePhone(b.in, b.country); err == nil {
@@ -293,8 +301,16 @@ func TestReviewersStandingDecisions(t *testing.T) {
 		t.Fatalf("Asha's later decision replaces her earlier one: %+v", a.Status)
 	}
 	// Both entries stay in the record.
-	if len(a.Versions[0].Decisions) != 3 {
+	if len(a.Versions[0].Decisions) != 3 || len(a.Status.SplitNames) != 0 {
 		t.Fatal("decisions are never removed")
+	}
+	// Review: the same person typing a shorter name leaves the old request for changes
+	// standing. That is the cautious reading, but the studio must be shown why.
+	mustT(t)(r.Decide(tokA, 1, sha('a'), "Asha", Approved, "", nil, at(6)))
+	a, _ = r.View().Asset("a1")
+	if a.Status.Code != StatusChanges || len(a.Status.SplitNames) != 1 || a.Status.SplitNames[0].Contact != "Asha Rao" ||
+		strings.Join(a.Status.SplitNames[0].Names, "|") != "asha  RAO.|Asha" {
+		t.Fatalf("two names standing through one link must be named: %+v", a.Status.SplitNames)
 	}
 	// Changes with no comment and no note says nothing: refused.
 	mustT(t)(r.AddVersion("a1", img('b'), "", at(7)))

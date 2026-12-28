@@ -143,7 +143,7 @@
     </div>
     <div id="verify-out"></div>
     <div class="note">
-      <p><strong>What this proves, and what it does not.</strong> The chain shows the data file was not edited without the hashes being recomputed. Someone with the file and this source code could rewrite the chain from the point they changed onwards; a copy kept elsewhere — the downloaded record, or the receipt a client saw — is what catches that. A decision records the name the reviewer typed through the link they used; it is not a digital signature, and whether it is enough for your contract is for you and your lawyer.</p>
+      <p><strong>What this proves, and what it does not.</strong> The chain shows the data file was not edited without the hashes being recomputed. Someone with the file and this source code could rewrite the chain from the point they changed onwards, and entries cut off the end of the file leave no break at all; a copy kept elsewhere — the downloaded record, or the receipt a client saw — is what catches that. A decision records the name the reviewer typed through the link they used; it is not a digital signature, and whether it is enough for your contract is for you and your lawyer.</p>
     </div>
   </section>
 
@@ -173,7 +173,7 @@
     <div class="note">
       <p><strong>A review link only works where the client can reach this computer.</strong> Out of the box the tool listens on 127.0.0.1, which is this computer alone: a link copied from here opens only here. To let a client on the same Wi-Fi or office network open it, start the tool with <code>-share-addr 0.0.0.0:25238</code>, find this computer's network address, and type it above. That second address serves the review pages and nothing else; the studio stays on this computer.</p>
       <p>To reach a client outside your network you need a tunnel or a server of your own; this tool does not provide one and never connects to the internet. Point a tunnel at the share address only, never at the studio address. Anyone who has a link and can reach that address can comment and decide on that one asset.</p>
-      <p>WhatsApp numbers are turned into a <code>wa.me</code> link that opens WhatsApp on your phone or computer with the message filled in. The tool does not send it. Typed without +, an Indian number must be the 10-digit mobile starting 6–9, and a Philippine one the 11-digit 09XX number; anything else needs + and the country code. These are this tool's reading rules, chosen so one country's number is never read as the other's.</p>
+      <p>WhatsApp numbers are turned into a <code>wa.me</code> link that opens WhatsApp on your phone or computer with the message filled in. The tool does not send it. Typed without +, an Indian number must be the 10-digit mobile starting 6–9, and a Philippine one the 11-digit 09XX number; anything else needs + and the country code, with no 0 after +91 or +63. These are this tool's reading rules, chosen so one country's number is never read as the other's.</p>
     </div>
   </section>
 

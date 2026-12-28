@@ -19,7 +19,8 @@ const (
 // proof to a stranger.
 //
 // Accepted:
-//   - international form, "+" then 8 to 15 digits (any country);
+//   - international form, "+" then 8 to 15 digits (any country), with no 0
+//     after +91 or +63 and exactly 10 digits after +91;
 //   - "00" then the same, the international dialling prefix;
 //   - India, when the default country is IN: 10 digits starting 6–9, or the
 //     same after 91;
@@ -51,6 +52,13 @@ func NormalisePhone(raw, defaultCountry string) (string, error) {
 	if plus {
 		if len(d) < 8 || len(d) > 15 || d[0] == '0' {
 			return "", fmt.Errorf("%q is not a full international number: after + it needs the country code and 8 to 15 digits in all", typed)
+		}
+		// wa.me wants no trunk 0 after the country code, and every Indian number is 10 digits after +91.
+		if (strings.HasPrefix(d, "91") || strings.HasPrefix(d, "63")) && d[2] == '0' {
+			return "", fmt.Errorf("%q has a 0 after +%s: leave it out (+%s %s)", typed, d[:2], d[:2], strings.TrimLeft(d[2:], "0"))
+		}
+		if strings.HasPrefix(d, "91") && len(d) != 12 {
+			return "", fmt.Errorf("%q is not an Indian number: after +91 it needs exactly 10 digits, and it has %d", typed, len(d)-2)
 		}
 		return d, nil
 	}

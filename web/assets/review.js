@@ -8,6 +8,7 @@
   var base = "/api/r/" + encodeURIComponent(token);
   var data = null, shown = 0;
   var draft = null; // {x, y} placed on the picture
+  var deciding = ""; // fingerprint the decision form was last drawn for: a tick never carries over to another file
   var video = null;
   var NAME_KEY = "omsme-proof-name";
 
@@ -118,6 +119,7 @@
   function renderDecision(v, latest) {
     byId("decide").hidden = !latest;
     if (!latest) return;
+    if (v.sha256 !== deciding) { byId("confirm").checked = false; deciding = v.sha256; }
     var open = 0;
     data.versions.forEach(function (x) { x.comments.forEach(function (c) { if (!c.resolved) open++; }); });
     byId("decide-head").textContent = "Your decision on version " + v.n;

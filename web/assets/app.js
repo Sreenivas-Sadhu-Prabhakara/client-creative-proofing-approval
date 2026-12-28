@@ -87,6 +87,9 @@
     if (s.code !== "approved" && s.earlierApproved > 0) add("Version " + s.earlierApproved + " was approved earlier. That approval does not cover version " + s.latest + ".", "warn");
     if (s.code === "approved" && s.approvals.length && s.changes.length === 0 && s.waiting.length) add("Not everyone has decided: no decision yet from " + s.waiting.join(", ") + ".", "warn");
     if (s.code !== "approved" && s.waiting.length && s.latest) add("No decision yet from " + s.waiting.join(", ") + ".");
+    (s.splitNames || []).forEach(function (n) {
+      add("Through the link for " + n.contact + ", " + n.names.map(function (x) { return "\u201c" + x + "\u201d"; }).join(" and ") + " each have a decision standing on version " + s.latest + ". Each typed name counts as its own reviewer: if they are one person, the decision under the other name still counts.", "warn");
+    });
     if (s.openLatest) add(s.openLatest + " comment(s) on version " + s.latest + " not marked resolved.", "warn");
     if (s.openEarlier) add(s.openEarlier + " comment(s) on earlier versions not marked resolved. A new version does not resolve them.", "warn");
     if (!s.activeLinks) add("No active review link: nobody can review this yet.", "bad");
@@ -258,7 +261,7 @@
       li.appendChild(head);
       if (l.revoked && l.revokeNote) li.appendChild(el("p", "sub", "Reason: " + l.revokeNote));
       if (!l.revoked) {
-        var url = el("input");
+        var url = el("input", "noprint"); // a printed record must not carry a working link
         url.type = "text";
         url.readOnly = true;
         url.value = state.reviewBase + "/r/" + l.token;

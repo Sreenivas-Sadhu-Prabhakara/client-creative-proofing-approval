@@ -15,6 +15,10 @@ func TestDamagedDataFileIsRefused(t *testing.T) {
 		"empty":   "",
 		"cut off": `{"settings":{"studio":"x"},"entries":[{"v":"proof-entry-v1","seq":1`,
 		"garbage": "not json at all",
+		// Review: valid JSON with no entries list opened as an empty record.
+		"null":       "null",
+		"no entries": `{"settings":{"studio":"x"}}`,
+		"null list":  `{"settings":{},"entries":null}`,
 	} {
 		path := filepath.Join(t.TempDir(), "data.json")
 		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
@@ -23,6 +27,17 @@ func TestDamagedDataFileIsRefused(t *testing.T) {
 		if _, err := OpenStore(path); err == nil {
 			t.Errorf("%s data file opened as if it were a record", name)
 		}
+	}
+}
+
+func TestEmptyRecordWrittenByTheToolReopens(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "data.json")
+	s, _ := OpenStore(path)
+	if err := s.Write(func(r *proof.Register) error { r.Settings.Studio = "x"; return nil }); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := OpenStore(path); err != nil {
+		t.Fatalf("a record with settings and no entries yet must reopen: %v", err)
 	}
 }
 

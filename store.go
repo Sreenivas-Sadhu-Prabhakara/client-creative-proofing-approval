@@ -51,9 +51,12 @@ func OpenStore(path string) (*Store, error) {
 		// An empty file is a cut-off one, not a new record. Opening it as new would hide the loss.
 		return nil, fmt.Errorf("the data file %s is empty: put your backup copy in its place, or delete the file to start a new record", absolute)
 	}
-	loaded := proof.New()
+	loaded := &proof.Register{}
 	if err := json.Unmarshal(raw, loaded); err != nil {
 		return nil, fmt.Errorf("the data file %s is not valid JSON (cut off or damaged?): put your backup copy in its place: %w", absolute, err)
+	}
+	if loaded.Entries == nil { // every save writes "entries"; null, {} or a file without it is not a record
+		return nil, fmt.Errorf("the data file %s has no list of entries, so it is not this tool's record: put your backup copy in its place, or delete the file to start a new record", absolute)
 	}
 	loaded.Normalise()
 	s.register = loaded

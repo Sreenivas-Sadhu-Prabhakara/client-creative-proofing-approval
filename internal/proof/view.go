@@ -115,6 +115,15 @@ type Status struct {
 	OpenLatest      int       `json:"openLatest"`      // unresolved comments on the latest version
 	OpenEarlier     int       `json:"openEarlier"`     // unresolved comments on earlier versions
 	ActiveLinks     int       `json:"activeLinks"`
+	// Links whose latest-version decisions stand under more than one typed name
+	// ("Asha Rao" and "Asha"): each counts as its own reviewer, so the studio is shown them.
+	SplitNames []NameSplit `json:"splitNames"`
+}
+
+// NameSplit is one link with standing decisions under several typed names.
+type NameSplit struct {
+	Contact string   `json:"contact"`
+	Names   []string `json:"names"`
 }
 
 // View replays the log.
@@ -314,7 +323,7 @@ func (v *VersionView) standing() []*DecisionView {
 }
 
 func (a *AssetView) status() Status {
-	s := Status{Approvals: []Verdict{}, Changes: []Verdict{}, Waiting: []string{}}
+	s := Status{Approvals: []Verdict{}, Changes: []Verdict{}, Waiting: []string{}, SplitNames: []NameSplit{}}
 	decided := map[string]bool{}
 	latest := a.Latest()
 	for _, l := range a.Links {
@@ -329,8 +338,10 @@ func (a *AssetView) status() Status {
 	s.Latest = latest.N
 	s.OpenLatest = latest.OpenComments()
 	s.OpenEarlier = a.OpenComments() - s.OpenLatest
+	names := map[string][]string{}
 	for _, d := range latest.standing() {
 		decided[d.LinkID] = true
+		names[d.LinkID] = append(names[d.LinkID], d.Decision.By)
 		v := Verdict{By: d.Decision.By, Contact: d.Contact, Recorded: d.Recorded, Seq: d.Seq, OpenComments: d.Decision.OpenComments, Note: d.Decision.Note}
 		if d.Decision.Outcome == Approved {
 			s.Approvals = append(s.Approvals, v)
@@ -341,6 +352,9 @@ func (a *AssetView) status() Status {
 	for _, l := range a.Links {
 		if l.Revoked == nil && !decided[l.ID] {
 			s.Waiting = append(s.Waiting, l.Contact)
+		}
+		if len(names[l.ID]) > 1 {
+			s.SplitNames = append(s.SplitNames, NameSplit{Contact: l.Contact, Names: names[l.ID]})
 		}
 	}
 	for i := len(a.Versions) - 2; i >= 0 && s.EarlierApproved == 0; i-- {
