@@ -119,3 +119,12 @@ a.btn { display: inline-block; text-decoration: none; }
 
 /* Pins and chips are colour: without this a printed record loses where each comment was pinned. */
 .pin, .chip::before, .card2 .head .n { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* Small warning and error text sits on tinted boxes: the kit's mid-tone --warn/--bad fall under AA
+   contrast there in light mode, so text uses a darker derivative; borders and dots keep the true hue. */
+:root { --warn-text: color-mix(in srgb, var(--warn) 72%, black); --bad-text: color-mix(in srgb, var(--bad) 85%, black); --ok-text: color-mix(in srgb, var(--ok) 80%, black); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --warn-text: var(--warn); --bad-text: var(--bad); --ok-text: var(--ok); } }
+:root[data-theme="dark"] { --warn-text: var(--warn); --bad-text: var(--bad); --ok-text: var(--ok); }
+.banner strong, .bad-text, .caveats li.bad, .chip.changes, .flash[data-level="bad"] { color: var(--bad-text); }
+.banner.warn strong, .warn-text, .caveats li.warn, .chip.awaiting { color: var(--warn-text); }
+.ok-text, .chip.approved, .flash[data-level="ok"] { color: var(--ok-text); }
