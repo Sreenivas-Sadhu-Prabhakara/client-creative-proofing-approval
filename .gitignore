@@ -1,0 +1,6 @@
+.tmp/
+*-data.json
+*-data.json.files/
+*.files/
+.DS_Store
+/client-creative-proofing-approval

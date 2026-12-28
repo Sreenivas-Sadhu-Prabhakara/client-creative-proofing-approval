@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Review · Open MSME Creative Proofing</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script src="/assets/theme-init.js"></script>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/accent.css">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> <span id="studio">Creative review</span> <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow" id="for">Review link</p>
+    <h1 id="title">Loading the review…</h1>
+    <p class="lede" id="lede">Look at the work, pin comments on the exact spot, then approve it or ask for changes.</p>
+  </section>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <div id="dead" class="banner" role="alert" hidden></div>
+
+  <div id="live" hidden>
+    <section class="card panel">
+      <div class="row2">
+        <div class="field">
+          <label for="ver-pick">Version</label>
+          <select id="ver-pick"></select>
+        </div>
+        <div class="field">
+          <label for="by">Your name <span class="hint">recorded with what you write; remembered in this browser</span></label>
+          <div class="inp"><input type="text" id="by" maxlength="80" autocomplete="name" placeholder="Your name"></div>
+        </div>
+      </div>
+      <div id="older" class="banner warn" hidden></div>
+      <p class="hint" id="pin-help"></p>
+      <div class="stagewrap" id="stagewrap"></div>
+      <p class="hint" id="change-note" hidden></p>
+
+      <h2>Leave a comment</h2>
+      <form id="comment-form" autocomplete="off">
+        <p class="hint" id="pin-state">No pin: the comment is about the whole version.</p>
+        <div class="field" id="page-field" hidden>
+          <label for="page">Page <span class="hint">optional</span></label>
+          <div class="inp"><input type="number" id="page" min="1" max="10000" step="1" inputmode="numeric"></div>
+        </div>
+        <label class="check" id="time-field" hidden><input type="checkbox" id="use-time"> <span id="time-label">Pin it to the video's current position</span></label>
+        <div class="field">
+          <label for="text">Comment</label>
+          <textarea id="text" maxlength="2000" required placeholder="What should change here?"></textarea>
+        </div>
+        <div class="btnrow">
+          <button class="btn primary" type="submit">Add comment</button>
+          <button class="btn ghost" type="button" id="unpin" hidden>Remove the pin</button>
+        </div>
+      </form>
+
+      <h2 id="comments-head">Comments</h2>
+      <ul class="cards" id="comments"></ul>
+    </section>
+
+    <section class="card panel" id="decide">
+      <h2 id="decide-head">Your decision</h2>
+      <p class="hint" id="decide-what"></p>
+      <div id="history"></div>
+      <div class="field">
+        <label for="note">Note <span class="hint">needed when asking for changes with no comment open</span></label>
+        <textarea id="note" maxlength="2000" placeholder="Anything you want recorded with your decision"></textarea>
+      </div>
+      <label class="check"><input type="checkbox" id="confirm"> <span id="confirm-label">I have looked at this version.</span></label>
+      <div class="btnrow">
+        <button class="btn primary" type="button" id="approve">Approve this version</button>
+        <button class="btn danger" type="button" id="changes">Ask for changes</button>
+      </div>
+      <div id="receipt"></div>
+      <p class="note">Your decision is recorded on the studio's computer with your typed name, the time, and the fingerprint of the exact file shown above. If the studio uploads a new version, your decision stays with this one and the new version needs its own.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="/assets/ui.js"></script>
+<script src="/assets/common.js"></script>
+<script src="/assets/review.js"></script>
+</body>
+</html>

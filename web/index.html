@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Client Creative Proofing &amp; Approval · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Creative Proofing <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your record is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agencies, designers, video editors · India and the Philippines</p>
+    <h1>Client creative proofing and approval</h1>
+    <p class="lede">Give each client contact a review link for an asset. They pin comments on the exact spot of the exact version, then approve or ask for changes. Every version, comment and decision is kept in a record that cannot be quietly edited, and the WhatsApp message telling them a version is ready is written for you to send from your own phone.</p>
+    <div class="who">
+      <span class="pill">Pictures, PDFs and video</span>
+      <span class="pill reg">Approvals tied to a file fingerprint</span>
+      <span class="pill">Runs on your computer · sends nothing</span>
+    </div>
+  </section>
+
+  <div id="banners"></div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="assets" aria-pressed="true">Assets</button>
+    <button type="button" data-tab="asset" aria-pressed="false">Review an asset</button>
+    <button type="button" data-tab="record" aria-pressed="false">Record &amp; checks</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings &amp; sharing</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── assets ───────── -->
+  <section class="card panel" id="panel-assets">
+    <h2>Assets, those needing you first</h2>
+    <ul class="items" id="asset-list"></ul>
+    <p class="empty" id="asset-empty" hidden>No assets yet. Add the first one below, then upload its file and give the client a review link.</p>
+
+    <h3>Add an asset</h3>
+    <form id="asset-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="a-title">What it is</label>
+          <div class="inp"><input type="text" id="a-title" maxlength="120" required placeholder="e.g. Festive offer poster, A3"></div>
+        </div>
+        <div class="field">
+          <label for="a-client">Client <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="a-client" maxlength="120" placeholder="e.g. the client's brand name"></div>
+        </div>
+      </div>
+      <button class="btn primary" type="submit">Add asset</button>
+    </form>
+  </section>
+
+  <!-- ───────── one asset ───────── -->
+  <section class="card panel" id="panel-asset" hidden>
+    <div class="field noprint">
+      <label for="asset-pick">Asset</label>
+      <select id="asset-pick"></select>
+    </div>
+    <p class="empty" id="asset-none">Choose an asset above, or add one on the Assets tab.</p>
+
+    <div id="asset-body" hidden>
+      <h2 id="asset-title"></h2>
+      <p class="printonly" id="print-head"></p>
+      <div id="asset-status"></div>
+
+      <div class="row2 noprint">
+        <div class="field">
+          <label for="ver-pick">Version shown</label>
+          <select id="ver-pick"></select>
+        </div>
+        <div class="field"></div>
+      </div>
+      <div class="stagewrap" id="stagewrap"></div>
+
+      <h3 id="comments-head">Comments on this version</h3>
+      <ul class="cards" id="comments"></ul>
+      <h3>Decisions on this version</h3>
+      <ul class="cards" id="decisions"></ul>
+
+      <h3 class="noprint">Upload the next version</h3>
+      <form id="upload-form" class="noprint">
+        <div class="field">
+          <label for="u-file">File <span class="hint">PNG, JPEG, GIF, WebP, MP4, WebM or PDF; up to <span id="max-upload">300</span> MiB</span></label>
+          <input type="file" id="u-file" required accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm,application/pdf">
+        </div>
+        <div class="field">
+          <label for="u-note">What changed <span class="hint">optional; the client sees this</span></label>
+          <textarea id="u-note" maxlength="2000" placeholder="e.g. logo enlarged, price corrected"></textarea>
+        </div>
+        <button class="btn primary" type="submit" id="u-go">Upload as the next version</button>
+      </form>
+
+      <h3>Review links</h3>
+      <p class="hint noprint">One link per person. Whoever holds a link can comment and decide, so give each contact their own and revoke one that went to the wrong person. A name typed on the review page is what the person typed: it is not a verified identity.</p>
+      <ul class="cards" id="links"></ul>
+      <form id="link-form" class="noprint" autocomplete="off">
+        <div class="row2">
+          <div class="field">
+            <label for="l-contact">Contact's name</label>
+            <div class="inp"><input type="text" id="l-contact" maxlength="80" required placeholder="e.g. the brand manager's name"></div>
+          </div>
+          <div class="field">
+            <label for="l-phone">WhatsApp number <span class="hint" id="l-phone-hint">optional</span></label>
+            <div class="inp"><input type="text" id="l-phone" inputmode="tel" placeholder="+91 or +63 and the number"></div>
+          </div>
+        </div>
+        <button class="btn primary" type="submit">Issue a review link</button>
+      </form>
+
+      <div class="btnrow noprint">
+        <button class="btn ghost" type="button" id="print">Print this asset's record</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── record ───────── -->
+  <section class="card panel" id="panel-record" hidden>
+    <h2>The record, and whether it is intact</h2>
+    <p class="hint">Every version, link, comment, resolution, decision and "I sent it" is one entry in an append-only log. Each entry's SHA-256 hash covers the entry before it, so an entry changed in the data file afterwards breaks the chain at that entry. Each uploaded file is stored under the SHA-256 of its bytes, and every decision carries the fingerprint of the file it was about.</p>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="verify">Verify the record and every file</button>
+      <a class="btn ghost" href="api/log.json" download>Download the whole record (JSON)</a>
+    </div>
+    <div id="verify-out"></div>
+    <div class="note">
+      <p><strong>What this proves, and what it does not.</strong> The chain shows the data file was not edited without the hashes being recomputed. Someone with the file and this source code could rewrite the chain from the point they changed onwards; a copy kept elsewhere — the downloaded record, or the receipt a client saw — is what catches that. A decision records the name the reviewer typed through the link they used; it is not a digital signature, and whether it is enough for your contract is for you and your lawyer.</p>
+    </div>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Settings and how clients reach their link</h2>
+    <form id="settings-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="s-studio">Studio name <span class="hint">shown to clients and signed on messages</span></label>
+          <div class="inp"><input type="text" id="s-studio" maxlength="80" placeholder="Your studio's name"></div>
+        </div>
+        <div class="field">
+          <label for="s-country">Numbers typed without + are read as</label>
+          <select id="s-country">
+            <option value="IN">India (98765 43210 becomes +91)</option>
+            <option value="PH">Philippines (0917 123 4567 becomes +63)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="s-base">Address your clients open <span class="hint">leave empty to use this computer's address</span></label>
+        <input type="url" id="s-base" placeholder="http://192.168.1.20:25238">
+      </div>
+      <button class="btn primary" type="submit">Save settings</button>
+    </form>
+    <div class="note">
+      <p><strong>A review link only works where the client can reach this computer.</strong> Out of the box the tool listens on 127.0.0.1, which is this computer alone: a link copied from here opens only here. To let a client on the same Wi-Fi or office network open it, start the tool with <code>-share-addr 0.0.0.0:25238</code>, find this computer's network address, and type it above. That second address serves the review pages and nothing else; the studio stays on this computer.</p>
+      <p>To reach a client outside your network you need a tunnel or a server of your own; this tool does not provide one and never connects to the internet. Point a tunnel at the share address only, never at the studio address. Anyone who has a link and can reach that address can comment and decide on that one asset.</p>
+      <p>WhatsApp numbers are turned into a <code>wa.me</code> link that opens WhatsApp on your phone or computer with the message filled in. The tool does not send it. Typed without +, an Indian number must be the 10-digit mobile starting 6–9, and a Philippine one the 11-digit 09XX number; anything else needs + and the country code. These are this tool's reading rules, chosen so one country's number is never read as the other's.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

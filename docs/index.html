@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Client Creative Proofing &amp; Approval · Open MSME</title>
+<meta name="description" content="A free single-binary tool for agencies and freelancers: give each client a review link, collect comments pinned to the exact spot of the exact version, and record approvals tied to the file's fingerprint in a hash-chained log. WhatsApp messages are prepared for you to send yourself.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Creative Proofing <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agencies, designers, video editors · India and the Philippines</p>
+    <h1>Client creative proofing and approval</h1>
+    <p class="lede">Feedback on creative work gets scattered across WhatsApp, email and screenshots, and "approved" in a chat ends up covering a file the client never saw. This tool gives each client contact a review link. They pin comments on the exact spot of the exact version and approve or ask for changes. Every step is kept in a record that cannot be quietly edited.</p>
+    <div class="who">
+      <span class="pill">Pictures, PDFs and video</span>
+      <span class="pill reg">Approvals tied to a file fingerprint</span>
+      <span class="pill">One binary, runs on your own computer</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Every version kept</h3><p>Each upload becomes the next version and is stored under the SHA-256 of its bytes. Re-uploading the same file is refused, so a client is never asked to approve "version 4" when nothing changed.</p></div>
+      <div class="feat"><h3>Pinned comments</h3><p>On a picture the client taps the spot. On a video they pin to the paused time. On a PDF they give the page. Comments on old versions stay open until the studio resolves them.</p></div>
+      <div class="feat"><h3>Approvals that mean one file</h3><p>A decision applies to the latest version only and carries its fingerprint. A click from a page opened before a newer upload is refused, not recorded.</p></div>
+      <div class="feat"><h3>WhatsApp, prepared</h3><p>The tool writes the message and a <code>wa.me</code> link that opens WhatsApp on your phone. You press send. "Sent" appears only when you say you sent it.</p></div>
+      <div class="feat"><h3>A record you can check</h3><p>Every entry is hash-chained to the one before. "Verify" re-walks the chain and re-reads every file, and names the entry or file that no longer matches.</p></div>
+      <div class="feat"><h3>Studio stays private</h3><p>The studio answers only on your computer. An optional second address serves the review pages and nothing else, for clients on your network.</p></div>
+    </div>
+
+    <h2>A worked example (made up)</h2>
+    <p>The names, numbers and files below are invented to show the flow. Do not copy them.</p>
+    <ol class="steps">
+      <li>A studio adds the asset "Festive offer poster, A3" and uploads <code>poster-v1.png</code>. The tool shows its fingerprint, <code>e1c68922179a…</code>, which is what <code>shasum -a 256 poster-v1.png</code> prints for the same file.</li>
+      <li>It issues a link to a contact, typing the number as <code>98765 43210</code> with India as the default country. The tool shows it back as <strong>+91 98765 43210</strong> and prepares: <em>"Hello Asha Rao, version 1 of "Festive offer poster, A3" is ready for your review: http://192.168.1.20:25238/r/…"</em>. The studio opens WhatsApp, sends it, then clicks "I have sent it".</li>
+      <li>On her phone the contact taps the poster a quarter of the way across and halfway down. The comment is stored as pinned at 25% across and 50% down, and redrawn on that spot at any screen size. She writes "Make the logo bigger" and approves version 1.</li>
+      <li>The studio uploads <code>poster-v2.png</code>. The asset now reads <strong>awaiting review</strong>, with "Version 1 was approved earlier. That approval does not cover version 2" and "1 comment on earlier versions not marked resolved".</li>
+      <li>Her phone still shows version 1. She taps Approve again, and the tool refuses: "a newer version has been uploaded since this page was opened". The page reloads on version 2, she approves it, and her receipt shows version 2's fingerprint, <code>5df81e5edd68…</code>.</li>
+    </ol>
+    <p>The same number typed as <code>0917 123 4567</code> under the India default is refused instead of being read as +91 91712 34567. Under the Philippines default it becomes +63 917 123 4567.</p>
+
+    <h2>How to run it</h2>
+    <pre><code>go build -o proofing .
+./proofing -addr 127.0.0.1:20238 -data ./client-creative-proofing-approval-data.json
+# clients on your network as well:
+./proofing -addr 127.0.0.1:20238 -share-addr 0.0.0.0:25238 -data ./client-creative-proofing-approval-data.json</code></pre>
+    <p>Then open <code>http://127.0.0.1:20238</code>. Under Settings &amp; sharing, type the address your clients use, for example your computer's network address and the share port. The source and full notes are in the repository README.</p>
+
+    <h2>What it does not do</h2>
+    <div class="note">
+      <p><strong>It sends nothing, and it is not a signature.</strong> No WhatsApp, SMS or email leaves the tool. A decision records the name the reviewer typed, through their link, at the tool's clock time, with the file's fingerprint. Anyone who holds a link can type any name. Whether that is enough for your contract is for you and your lawyer.</p>
+      <p><strong>A link only works where the client can reach your computer.</strong> Out of the box that is your computer alone. For clients outside your network you need a tunnel or a server of your own. This tool does neither and never connects to the internet.</p>
+      <p><strong>Tamper-evident, not tamper-proof.</strong> The hash chain shows that the data file was not edited without the hashes being recomputed. A copy kept elsewhere, such as the downloaded record or a client's receipt, is what proves a whole chain was not rewritten.</p>
+      <p>WhatsApp number reading follows the published <code>wa.me</code> format. The Indian (10 digits, starting 6 to 9) and Philippine (09XX XXX XXXX) mobile formats were checked only against secondary sources. Any number can always be typed with + and its country code.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
